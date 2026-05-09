@@ -1,0 +1,445 @@
+Build a COMPLETE production-ready immersive AI web application called:
+
+“UrjaDrishti – AI Powered Predictive Energy Auditor for HESCOM Consumers”
+
+The project must combine:
+- cinematic immersive frontend experience
+- AI/ML prediction system
+- subsidy intelligence
+- real-world Karnataka electricity billing logic
+- futuristic UI inspired by Active Theory
+
+========================================================
+PROJECT VISION
+========================================================
+
+Create a futuristic immersive energy intelligence platform for Karnataka HESCOM consumers under the Gruha Jyothi Scheme.
+
+The website should feel cinematic, dark, animated, futuristic, interactive, and premium.
+
+Frontend inspiration:
+https://activetheory.net/home
+
+IMPORTANT:
+Do NOT clone the site.
+Only take inspiration from:
+- immersive transitions
+- futuristic visuals
+- particle environments
+- smooth animations
+- cinematic scrolling
+- WebGL effects
+- dark premium aesthetic
+
+The app must still remain usable and practical.
+
+========================================================
+TECH STACK
+========================================================
+
+FRONTEND:
+- Next.js 15
+- React
+- Tailwind CSS
+- Framer Motion
+- GSAP
+- Three.js
+- React Three Fiber
+- Drei
+- Lenis smooth scrolling
+
+BACKEND:
+- FastAPI (Python)
+
+MACHINE LEARNING:
+- Random Forest Regressor
+- scikit-learn
+- pandas
+- numpy
+
+DATABASE:
+- PostgreSQL or Supabase
+
+VISUALIZATION:
+- Plotly
+- Recharts
+
+DEPLOYMENT READY:
+- Vercel frontend
+- Render backend
+
+========================================================
+CORE CONCEPT
+========================================================
+
+Users manually enter:
+- Previous Meter Reading
+- Current Meter Reading
+- Average Consumption
+
+The system predicts:
+- Units Consumed
+- Predicted Month-End Bill
+- Subsidy Eligibility
+- Risk Level
+- Remaining Safe Units
+- Subsidy Loss Warnings
+
+========================================================
+2026 HESCOM BILLING RULES
+========================================================
+
+Net Payable =
+(Energy Charges + Fixed Charges + Taxes + FPPCA + Arrears)
+- Subsidy Amount
+
+RULES:
+
+1. Energy Charges:
+₹7 per unit
+
+2. Fixed Charges:
+₹115
+
+3. Tax:
+9% of (Energy + Fixed)
+
+4. FPPCA:
+-₹0.20 per unit
+
+5. Entitlement:
+Average Consumption + 10%
+Maximum capped at 200
+
+Formula:
+entitlement = min(avg_consumption * 1.10, 200)
+
+6. Subsidy Logic:
+
+IF:
+units <= entitlement
+AND units <= 200
+
+THEN:
+subsidy = full bill
+payable = 0
+
+ELSE:
+subsidy = 0
+payable = full bill
+
+7. Subsidy Cliff:
+Crossing 200 units immediately removes subsidy.
+
+========================================================
+FRONTEND EXPERIENCE REQUIREMENTS
+========================================================
+
+Create an IMMERSIVE cinematic experience.
+
+========================================================
+LANDING PAGE
+========================================================
+
+The homepage should include:
+
+- animated dark futuristic environment
+- glowing energy particles
+- holographic electricity visuals
+- smooth cinematic transitions
+- parallax movement
+- scroll-based storytelling
+- animated text reveals
+- energy grid effects
+- floating neon UI panels
+
+Use:
+- WebGL
+- Three.js
+- shaders
+- particle systems
+
+Mood:
+- futuristic
+- AI-driven
+- cyber-energy aesthetic
+- premium government-tech platform
+
+========================================================
+3D EXPERIENCE
+========================================================
+
+Include:
+- floating power meter visualization
+- energy pulse effects
+- animated electric current particles
+- dynamic glow effects
+- depth-based camera motion
+
+Use React Three Fiber properly.
+
+========================================================
+MAIN DASHBOARD
+========================================================
+
+After landing page, open a professional dashboard.
+
+Dashboard sections:
+
+1. Predictive Auditor
+2. Subsidy Guard
+3. Appliance Auditor
+4. Event Planner
+5. Energy Analytics
+6. AI Insights
+
+========================================================
+PREDICTIVE AUDITOR
+========================================================
+
+User Inputs:
+- Previous Reading
+- Current Reading
+- Average Consumption
+
+Outputs:
+- Units Used
+- Predicted Bill
+- Subsidy Status
+- Remaining Safe Units
+- Risk Level
+
+Use futuristic animated metric cards.
+
+========================================================
+SUBSIDY GUARD
+========================================================
+
+Create intelligent alert system:
+
+Safe → Green
+Warning → Yellow
+Critical → Orange
+Subsidy Lost → Red
+
+Example alerts:
+- “Only 5 safe units remaining”
+- “Crossing 200 units removes subsidy”
+- “High risk of subsidy loss next month”
+
+========================================================
+MACHINE LEARNING SYSTEM
+========================================================
+
+Train RandomForestRegressor using dataset:
+urjadrishti_dataset_1000.csv
+
+Features:
+- prev_reading
+- average_consumption
+- entitlement
+
+Target:
+- units_consumed
+
+Display:
+- MAE
+- R² score
+- feature importance
+
+========================================================
+HYBRID AI ARCHITECTURE
+========================================================
+
+VERY IMPORTANT:
+
+Use BOTH:
+1. Rule-based billing engine
+2. Machine learning forecasting
+
+The ML model predicts future usage.
+
+The billing engine calculates exact HESCOM bill.
+
+========================================================
+APPLIANCE AUDITOR
+========================================================
+
+Create appliance energy estimator.
+
+Include:
+- AC
+- Fan
+- Refrigerator
+- TV
+- Washing Machine
+- Heater
+
+Show:
+- monthly units
+- estimated cost
+- visual energy impact
+
+========================================================
+EVENT PLANNER
+========================================================
+
+Allow users to simulate:
+- festivals
+- parties
+- guests
+- renovations
+
+Predict:
+- extra units
+- subsidy impact
+- projected bill increase
+
+========================================================
+VISUALIZATIONS
+========================================================
+
+Create advanced charts:
+- consumption trend
+- subsidy cliff graph
+- appliance usage graph
+- risk distribution
+- monthly prediction chart
+- AI forecast graph
+
+Use:
+- Plotly
+- animated charts
+- dark neon theme
+
+========================================================
+SUBSIDY CLIFF VISUALIZATION
+========================================================
+
+This is VERY IMPORTANT.
+
+At:
+200 units
+
+Trigger:
+- red warning visuals
+- animated glow
+- dramatic transition
+- subsidy loss animation
+
+Show how crossing the limit suddenly increases payable bill.
+
+========================================================
+DATABASE FEATURES
+========================================================
+
+Store:
+- user readings
+- predictions
+- subsidy history
+- analytics
+- event simulations
+
+========================================================
+DESIGN SYSTEM
+========================================================
+
+THEME:
+- dark futuristic
+- black background
+- neon blue/cyan/purple accents
+- glassmorphism
+- holographic UI
+- immersive transitions
+
+Typography:
+- modern
+- cinematic
+- clean futuristic fonts
+
+Use:
+- responsive layouts
+- animated cards
+- smooth hover effects
+- motion-based UI
+
+========================================================
+PROJECT STRUCTURE
+========================================================
+
+Generate complete modular architecture:
+
+Frontend:
+- components/
+- app/
+- animations/
+- scenes/
+- shaders/
+- dashboard/
+- charts/
+
+Backend:
+- api/
+- ml/
+- billing/
+- database/
+- prediction/
+
+========================================================
+BACKEND REQUIREMENTS
+========================================================
+
+Create:
+- FastAPI endpoints
+- ML inference APIs
+- billing engine APIs
+- database integration
+- clean modular services
+
+========================================================
+ML REQUIREMENTS
+========================================================
+
+Generate:
+- training pipeline
+- preprocessing
+- model saving
+- inference service
+- evaluation metrics
+
+========================================================
+OUTPUT REQUIREMENTS
+========================================================
+
+Generate ALL files automatically:
+- frontend
+- backend
+- ML models
+- database schema
+- APIs
+- components
+- animations
+- charts
+- CSS
+- shaders
+- README
+- deployment guide
+- requirements.txt
+
+========================================================
+IMPORTANT
+========================================================
+
+The application must:
+- run correctly
+- be visually stunning
+- feel cinematic
+- remain usable
+- have clean architecture
+- be beginner understandable
+- be suitable for final-year project demonstration
+
+DO NOT generate placeholder code.
+Generate realistic production-style implementation.
+
+Build the FULL project automatically.
