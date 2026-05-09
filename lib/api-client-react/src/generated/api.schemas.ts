@@ -308,6 +308,23 @@ export interface SubsidyLossReport {
   monthlyLossData?: MonthlyLossData[];
 }
 
+export interface AppNotification {
+  id: number;
+  userId: number;
+  type: string;
+  title: string;
+  message: string;
+  riskLevel: string;
+  unitsConsumed: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface NotificationList {
+  notifications: AppNotification[];
+  unreadCount: number;
+}
+
 export type FraudAlertSeverity =
   (typeof FraudAlertSeverity)[keyof typeof FraudAlertSeverity];
 
@@ -325,3 +342,7 @@ export interface FraudAlert {
   description: string;
   detectedAt: string;
 }
+
+export type MarkAllNotificationsRead200 = {
+  success: boolean;
+};

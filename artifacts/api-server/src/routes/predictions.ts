@@ -1,11 +1,36 @@
 import { Router } from "express";
-import { db, predictionsTable } from "@workspace/db";
+import { db, predictionsTable, notificationsTable } from "@workspace/db";
 import { eq, desc } from "drizzle-orm";
 import { requireAuth } from "../lib/auth.js";
 import { calculateBill } from "../lib/billing.js";
 import { predictUnits } from "../lib/ml.js";
 
 const router = Router();
+
+function buildNotification(riskLevel: string, unitsConsumed: number, remainingSafeUnits: number): { type: string; title: string; message: string } | null {
+  if (riskLevel === "subsidy_lost") {
+    return {
+      type: "subsidy_lost",
+      title: "Subsidy Lost",
+      message: `You've consumed ${unitsConsumed.toFixed(0)} units this month — crossing the 200-unit Gruha Jyothi limit. Full bill applies with no subsidy.`,
+    };
+  }
+  if (riskLevel === "critical") {
+    return {
+      type: "critical",
+      title: "Critical Risk — Subsidy Cliff Near",
+      message: `Only ${remainingSafeUnits.toFixed(0)} safe units remain. You've used ${unitsConsumed.toFixed(0)} units. Reduce usage immediately to keep your Gruha Jyothi subsidy.`,
+    };
+  }
+  if (riskLevel === "warning") {
+    return {
+      type: "warning",
+      title: "Subsidy Warning",
+      message: `You have ${remainingSafeUnits.toFixed(0)} safe units left this month after using ${unitsConsumed.toFixed(0)} units. Monitor your usage carefully.`,
+    };
+  }
+  return null;
+}
 
 router.post("/predictions", requireAuth, async (req, res) => {
   try {
@@ -45,6 +70,18 @@ router.post("/predictions", requireAuth, async (req, res) => {
         mlPredictedUnits,
       })
       .returning();
+
+    const notif = buildNotification(billing.riskLevel, billing.unitsConsumed, billing.remainingSafeUnits);
+    if (notif) {
+      await db.insert(notificationsTable).values({
+        userId: req.user!.userId,
+        type: notif.type,
+        title: notif.title,
+        message: notif.message,
+        riskLevel: billing.riskLevel,
+        unitsConsumed: billing.unitsConsumed.toFixed(0),
+      });
+    }
 
     res.json({ ...billing, mlPredictedUnits, id: record.id });
   } catch (err) {

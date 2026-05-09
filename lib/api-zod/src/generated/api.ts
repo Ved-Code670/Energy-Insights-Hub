@@ -213,6 +213,52 @@ export const GetEventsResponseItem = zod.object({
 export const GetEventsResponse = zod.array(GetEventsResponseItem);
 
 /**
+ * @summary Get notifications for current user
+ */
+export const GetNotificationsResponse = zod.object({
+  notifications: zod.array(
+    zod.object({
+      id: zod.number(),
+      userId: zod.number(),
+      type: zod.string(),
+      title: zod.string(),
+      message: zod.string(),
+      riskLevel: zod.string(),
+      unitsConsumed: zod.string(),
+      isRead: zod.boolean(),
+      createdAt: zod.coerce.date(),
+    }),
+  ),
+  unreadCount: zod.number(),
+});
+
+/**
+ * @summary Mark a notification as read
+ */
+export const MarkNotificationReadParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const MarkNotificationReadResponse = zod.object({
+  id: zod.number(),
+  userId: zod.number(),
+  type: zod.string(),
+  title: zod.string(),
+  message: zod.string(),
+  riskLevel: zod.string(),
+  unitsConsumed: zod.string(),
+  isRead: zod.boolean(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Mark all notifications as read
+ */
+export const MarkAllNotificationsReadResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
  * @summary Get analytics summary for current user
  */
 export const GetAnalyticsDashboardResponse = zod.object({

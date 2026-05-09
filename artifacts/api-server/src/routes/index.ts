@@ -6,6 +6,7 @@ import appliancesRouter from "./appliances.js";
 import eventsRouter from "./events.js";
 import analyticsRouter from "./analytics.js";
 import adminRouter from "./admin.js";
+import notificationsRouter from "./notifications.js";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use(appliancesRouter);
 router.use(eventsRouter);
 router.use(analyticsRouter);
 router.use(adminRouter);
+router.use(notificationsRouter);
 
 export default router;

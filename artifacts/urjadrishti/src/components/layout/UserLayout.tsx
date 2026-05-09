@@ -3,6 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import {
   Zap, LayoutDashboard, Shield, Cpu, Calendar, BarChart2, LogOut, User
 } from "lucide-react";
+import NotificationBell from "@/components/NotificationBell";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Prediction Dashboard" },
@@ -52,6 +53,11 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
             );
           })}
         </nav>
+
+        {/* Notification Bell */}
+        <div className="px-3 pb-2">
+          <NotificationBell />
+        </div>
 
         {/* User footer */}
         <div className="px-4 py-4 border-t border-primary/20">
